@@ -50,6 +50,22 @@ curl -i -X POST http://localhost:3000/tasks \
 
 ## Run with Docker
 
+Run the API and PostgreSQL together with Docker Compose. Replace the placeholder with a password that uses URL-safe characters such as letters, numbers, `-`, and `_`.
+
+```bash
+export TASK_DB_PASSWORD='REPLACE_WITH_DEV_PASSWORD'
+export COMPOSE_DISABLE_ENV_FILE=1
+docker compose up --build -d
+```
+
+In PowerShell, set `$env:TASK_DB_PASSWORD = 'REPLACE_WITH_DEV_PASSWORD'` and `$env:COMPOSE_DISABLE_ENV_FILE = '1'`, then run the same `docker compose` command.
+
+Open `http://localhost:3000/tasks` to verify the API can query PostgreSQL. PostgreSQL 18 runs `init.sql` when the `postgres18_data` volume is first created. `docker compose down` stops the services and preserves the volume.
+
+If you ran the earlier PostgreSQL 17 configuration, its data stays in `postgres_data`. To keep those tasks in PostgreSQL 18, back up the old database and restore it into the new one.
+
+### Use an existing PostgreSQL server
+
 Initialize PostgreSQL with `init.sql` first and set `DATABASE_URL` in the shell. Use a database hostname reachable from inside the container. For PostgreSQL on the Docker Desktop host, use `host.docker.internal`.
 
 ```bash
@@ -70,4 +86,5 @@ Run `node testRepository.js` against your development database to exercise listi
 | `postgresRepository.js` | PostgreSQL queries and response mapping |
 | `db.js` | PostgreSQL connection pool |
 | `init.sql` | Schema and sample data |
+| `docker-compose.yml` | Local API and PostgreSQL services |
 | `testRepository.js` | Manual repository smoke test |

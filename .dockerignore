@@ -1,10 +1,35 @@
+# Dependencies
 node_modules/
+
+# Environment variables
 .env
 .env.*
-.venv/
+
+# Git
 .git/
+.gitignore
+
+# IDE
+.vscode/
+
+# Python virtual environment
+.venv/
+__pycache__/
+
+# Database files
 *.db
 *.db-shm
 *.db-wal
-*.db-journal
-npm-debug.log
+
+# Logs
+*.log
+
+# Docker configuration
+Dockerfile*
+docker-compose*
+compose.y*ml
+.dockerignore
+
+# Documentation
+README*
+LICENSE
